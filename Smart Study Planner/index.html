@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Study Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>📚 Planner</h2>
+      <nav>
+        <button class="active" data-section="dashboardSection"><i class="fa-solid fa-house"></i> Dashboard</button>
+        <button data-section="plannerSection"><i class="fa-solid fa-calendar-days"></i> Planner</button>
+        <button data-section="statsSection"><i class="fa-solid fa-chart-line"></i> Stats</button>
+        <button data-section="achievementsSection"><i class="fa-solid fa-medal"></i> Achievements</button>
+        <button data-section="quizSection"><i class="fa-solid fa-question"></i> Quiz</button>
+      </nav>
+      <div class="theme-toggle"><i class="fa-solid fa-moon"></i></div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <header class="topbar">
+        <h1>Smart Study Planner</h1>
+        <input type="text" id="searchBar" placeholder="🔍 Search tasks..."/>
+      </header>
+
+      <!-- Dashboard Section -->
+      <section id="dashboardSection" class="dashboard">
+        <div class="card hover-card">
+          <h2>📅 Calendar</h2>
+          <div id="calendar"></div>
+        </div>
+
+        <div class="card hover-card">
+          <h2 class="task-header">
+            ✅ Tasks
+            <button id="clearAllTasks" class="clear-all-btn"><i class="fa-solid fa-trash"></i> Clear All</button>
+          </h2>
+          <div id="taskList"></div>
+        </div>
+
+        <div class="card hover-card">
+          <h2>📊 Stats</h2>
+          <div id="streakBox">🔥 Current Streak: 0 days</div>
+          <canvas id="statsChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Planner Section -->
+      <section id="plannerSection" style="display:none;" class="dashboard">
+        <div class="card hover-card"><h2>📌 Planner</h2><ul id="plannerTasks"></ul></div>
+      </section>
+
+      <!-- Stats Section -->
+      <section id="statsSection" style="display:none;" class="dashboard">
+        <div class="card hover-card">
+          <h2>📈 Detailed Stats</h2>
+          <canvas id="statsChartSection"></canvas>
+        </div>
+        <div class="card hover-card">
+          <h2>📝 Quiz Score History</h2>
+          <canvas id="quizScoreChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Achievements Section -->
+      <section id="achievementsSection" style="display:none;" class="dashboard">
+        <div class="card hover-card"><h2>🏆 Achievements</h2><ul id="achievementList"><li>No achievements unlocked yet!</li></ul></div>
+      </section>
+
+      <!-- Quiz Section -->
+      <section id="quizSection" style="display:none;" class="dashboard">
+        <div class="card hover-card">
+          <h2>📝 Subject Quiz</h2>
+          <p>✨ Answer questions based on the subjects from your tasks.</p>
+          <div id="quizContainer">Press Start to begin!</div>
+          <button id="startQuiz">Start Quiz</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Add Button -->
+  <button class="fab" id="addBtn"><i class="fa-solid fa-plus"></i></button>
+
+  <!-- Modal -->
+  <div class="modal" id="taskModal">
+    <div class="modal-content">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>✨ Add New Task</h3>
+        <button id="closeTask" class="close-btn" style="width:auto;padding:0.4rem 0.8rem;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <input type="text" id="title" placeholder="Task Title" required/>
+      <input type="text" id="subject" placeholder="Subject" required/>
+      <input type="datetime-local" id="deadline"/>
+      <select id="priority">
+        <option value="low">Low Priority</option>
+        <option value="medium" selected>Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
+      <button id="saveTask">💾 Save Task</button>
+    </div>
+  </div>
+
+  <!-- Undo Notification -->
+  <div id="undoNotification" class="undo-notification">
+    <span id="undoMessage">Task deleted</span>
+    <button id="undoBtn">Undo</button>
+    <button id="closeUndo" class="close-undo">✖</button>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
